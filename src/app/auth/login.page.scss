@@ -1,0 +1,60 @@
+.container-login {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.background-top {
+  height: 50%;
+  background: #9ae484;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 0;
+  border-bottom-left-radius: 50% 20px;
+  border-bottom-right-radius: 50% 20px;
+}
+
+.card-container {
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.card-header-container {
+  display: flex;
+  align-items: center;
+}
+
+.img-control {
+  width: 70%;
+  height: 70%
+}
+
+.label-register {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.input-control {
+  height: 1px !important;
+}
+
+.title-card {
+  padding-top: 10px;
+  color: #000000;
+}
+
+.label-contraseña {
+  text-align: end;
+  margin-top: 10px;
+}
+
+.link-control {
+  text-decoration: none;
+  color: #1a65eb;
+}
+
+.control-helper{
+  color: rgb(168, 22, 22);
+}

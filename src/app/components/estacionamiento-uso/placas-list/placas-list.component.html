@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalles</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <form (ngSubmit)="busquedaPorPlaca()" #datoForm="ngForm" autocomplete="off">
+    <div class="control-search-bar">
+      <ion-searchbar
+        placeholder="Ingrese las placas"
+        [(ngModel)]="placas"
+        name="placas"
+        oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+        required
+      ></ion-searchbar>
+      <ion-button
+        [disabled]="!datoForm.form.valid"
+        class="btn-search"
+        type="submit"
+      >
+        <ion-icon name="search"></ion-icon>
+      </ion-button>
+    </div>
+  </form>
+  <ion-card
+    ><ion-list *ngIf="desserts.length > 0" [inset]="true">
+      <ion-list-header
+        lines="inset"
+        style="display: flex; flex-direction: column"
+      >
+        <h5>Resultados en {{ calle.calle }}</h5>
+        <ion-note style="margin-bottom: 5px"
+          >Deslice el item a la izquierda para ver opciones</ion-note
+        >
+      </ion-list-header>
+      @for ( item of desserts; track item) {
+      <ion-item-sliding detail="false">
+        <ion-item [button]="true">
+          <ion-avatar aria-hidden="true" slot="start">
+            <img
+              *ngIf="item.tiempoRestanteSegundos >= 2100"
+              src="../../../../assets/est-verde.gif"
+            />
+            <img
+              *ngIf="
+                item.tiempoRestanteSegundos <= 2099 &&
+                item.tiempoRestanteSegundos >= 900
+              "
+              src="../../../../assets/est-amarillo.gif"
+            />
+            <img
+              *ngIf="
+                item.tiempoRestanteSegundos <= 899 &&
+                item.tiempoRestanteSegundos >= 1
+              "
+              src="../../../../assets/est-rojo.gif"
+            />
+            <img
+              *ngIf="item.tiempoRestanteSegundos < 1"
+              src="../../../../assets/grua.gif"
+            />
+          </ion-avatar>
+          <ion-label>
+            <div class="control-info">
+              <h3 class="control-info-title">Placas:</h3>
+              <h3 class="control-info-content">{{ item.placas }}</h3>
+            </div>
+            <div class="control-info">
+              <p class="control-info-title">Estatus:</p>
+              <p class="control-info-content">
+                {{ item.status === true ? "En uso" : "Finalizado" }}
+              </p>
+            </div>
+            <!-- <div class="control-info">
+              <p class="control-info-title">Celular:</p>
+              <p class="control-info-content">{{ item.celular }}</p>
+            </div> -->
+            <div class="control-info" *ngIf="item.status === true">
+              <p class="control-info-title">Inicio:</p>
+              <p class="control-info-content">
+                {{ dateUtils.formatDateDiaNumberTime(item.fechaInicio) }}
+              </p>
+            </div>
+            <div class="control-info" *ngIf="item.status === true">
+              <p class="control-info-title">Tiempo restante:</p>
+              <p class="control-info-content">
+                {{ item.tiempoRestante }}
+              </p>
+            </div>
+          </ion-label>
+          <img src="" alt="" />
+          <!-- <ion-button
+            *ngIf="item.status === true"
+            slot="end"
+            color="danger"
+            (click)="confirmDialogFinalizar(item.id)"
+          >
+            <ion-icon size="small" slot="icon-only" name="trash"></ion-icon>
+          </ion-button> -->
+        </ion-item>
+        <ion-item-options slot="end">
+          <ion-item-option
+            *ngIf="item.status === true"
+            slot="end"
+            color="danger"
+            (click)="confirmDialogFinalizar(item.id)"
+          >
+            <ion-icon size="small" slot="icon-only" name="trash"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      }
+    </ion-list>
+    <ion-title *ngIf="desserts.length == 0" style="text-align: center; padding: 15px;">
+      Sin resultados
+    </ion-title>
+  </ion-card>
+</ion-content>

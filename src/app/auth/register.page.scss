@@ -1,0 +1,47 @@
+.container-register {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.background-top {
+  height: 50%;
+  background: #9ae484;;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 0;
+  border-bottom-left-radius: 50% 20px;
+  border-bottom-right-radius: 50% 20px;
+}
+
+.card-container {
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.card-header-container {
+  display: flex;
+  align-items: center;
+}
+
+.img-control {
+  width: 20%;
+  height: 20%;
+}
+
+.label-login {
+  text-align: end;
+}
+
+.label-login a {
+  text-decoration: none;
+}
+
+.ion-input.custom {
+  --background: #373737;
+}
+
+.control-helper{
+  color: rgb(168, 22, 22);
+}

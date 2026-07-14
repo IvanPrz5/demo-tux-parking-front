@@ -1,0 +1,55 @@
+<ion-content style="height: 100vh;">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title style="text-align: center">Enfoca tu Codigo QR</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container-scanner" *ngIf="cardExistSolicitud == false">
+    <div class="container-card">
+      <div *ngIf="scanResult">
+        <p>{{ scanResult }}</p>
+      </div>
+      <div class="lineas-control">
+        <video #video class="video-control"></video>
+      </div>
+      <ion-button color="danger" (click)="cancelScan()"> Cancelar </ion-button>
+    </div>
+  </div>
+  <div class="container-card" *ngIf="cardExistSolicitud == true">
+    <div class="control-header-error">
+      <h4>Tienes una solicitud existente.</h4>
+      <p>Debes finalizar tu solicitud para generar otra.</p>
+      <ion-img class="img-control" src="../../../assets/taxi.gif"></ion-img>
+      <ion-button color="danger" (click)="cancelScan()"> Regresar </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<!-- <div class="container-scanner">
+  <ion-card class="container-card" *ngIf="cardExistSolicitud == false"> -->
+<!-- <ion-card-header>
+      <ion-card-title>Enfoca tu Codigo QR</ion-card-title>
+      <div *ngIf="scanResult">
+        <p>{{ scanResult }}</p>
+      </div>
+    </ion-card-header> -->
+<!-- <ion-card-content>
+      <div class="lineas-control">
+        <video #video class="video-control"></video>
+      </div>
+    </ion-card-content>
+    <ion-button color="danger" (click)="cancelScan()"> Cancelar </ion-button> -->
+<!--   </ion-card>
+  <ion-card class="container-card" *ngIf="cardExistSolicitud == true">
+    <ion-card-header class="control-header-error">
+      <ion-card-title>Tienes una solicitud existente.</ion-card-title>
+      <ion-card-subtitle
+        >Debes finalizar tu solicitud para generar otra.</ion-card-subtitle
+      >
+      <ion-img class="img-control" src="../../../assets/taxi.gif"></ion-img>
+    </ion-card-header>
+    <ion-button color="danger" (click)="cancelScan()"> Regresar </ion-button>
+  </ion-card>
+</div>
+ -->

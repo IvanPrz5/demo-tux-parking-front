@@ -1,0 +1,82 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+.custom-loader {
+  --background: rgba(0, 0, 0, 0) !important;
+  --spinner-color: #ffffff;
+  .loading-spinner {
+    transform: scale(
+      2
+    ); /* Cambia el valor para hacer el spinner más grande o más pequeño */
+  }
+}
+
+.custom-loader .loading-wrapper {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.custom-loader .custom-no-border-shadow .loading-inner {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+ion-input.custom.ios {
+  border: 0.3px solid #d8d8d8;
+  border-radius: 5px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+}
+
+ion-input.customPassword.ios {
+  border: 0.3px solid #d8d8d8;
+  border-radius: 5px;
+  --padding-start: 10px;
+  ion-button {
+    padding: 0;
+    margin: 0;
+    height: auto;
+    width: auto;
+    ion-icon {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}

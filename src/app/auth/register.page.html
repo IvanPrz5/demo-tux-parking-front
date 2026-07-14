@@ -1,0 +1,152 @@
+<div class="container-register">
+  <div class="background-top"></div>
+  <ion-card class="card-container">
+    <ion-card-header class="card-header-container">
+      <ion-img class="img-control" src="../../assets/logo-nombre.png"></ion-img>
+      <ion-card-title class="title-register"> Registrate </ion-card-title>
+      <ion-label>Crea una cuenta para continuar</ion-label>
+    </ion-card-header>
+    <ion-card-content>
+      <form (ngSubmit)="saveUsuario()" #datoForm="ngForm" autocomplete="off">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12">
+              <p>Nombre*</p>
+              <ion-input
+                [(ngModel)]="usuario.nombre"
+                placeholder="Ingresa tu nombre"
+                fill="outline"
+                name="nombre"
+                class="custom"
+                required
+              ></ion-input>
+            </ion-col>
+            <ion-col size="12">
+              <p>Apellido Paterno*</p>
+              <ion-input
+                [(ngModel)]="usuario.apPaterno"
+                placeholder="Ingresa apellido paterno"
+                fill="outline"
+                name="apPaterno"
+                class="custom"
+                required
+              ></ion-input>
+            </ion-col>
+            <ion-col size="12">
+              <p>Apellido Materno*</p>
+              <ion-input
+                [(ngModel)]="usuario.apMaterno"
+                placeholder="Ingrese apellido materno"
+                fill="outline"
+                name="apMaterno"
+                class="custom"
+                required
+              ></ion-input>
+            </ion-col>
+            <ion-col size="12">
+              <p>Celular*</p>
+              <ion-input
+                [(ngModel)]="usuario.celular"
+                placeholder="Ingresa tu celular"
+                fill="outline"
+                name="celular"
+                type="number"
+                class="custom"
+                required
+              ></ion-input>
+            </ion-col>
+            <ion-col size="12">
+              <p>Email*</p>
+              <ion-input
+                [(ngModel)]="usuario.email"
+                email
+                #emailField="ngModel"
+                placeholder="Ingresa tu email"
+                fill="outline"
+                name="email"
+                type="email"
+                class="custom"
+                required
+              ></ion-input>
+              <div *ngIf="emailField.invalid && emailField.touched">
+                <p class="control-helper" *ngIf="emailField.errors?.['email']">Formato inválido</p>
+              </div>
+            </ion-col>
+            <ion-col size="12">
+              <p>Contraseña*</p>
+              <ion-input
+                [(ngModel)]="usuario.password"
+                placeholder="Ingresa tu contraseña"
+                [type]="isPasswordVisible ? 'text' : 'password'"
+                fill="outline"
+                name="password"
+                class="customPassword"
+                required
+              >
+                <ion-button
+                  size="small"
+                  fill="clear"
+                  slot="end"
+                  aria-label="Show/hide"
+                  (click)="togglePasswordVisibility()"
+                >
+                  <ion-icon
+                    size="small"
+                    slot="icon-only"
+                    [name]="isPasswordVisible ? 'eye' : 'eye-off'"
+                    aria-hidden="true"
+                  ></ion-icon>
+                </ion-button>
+              </ion-input>
+            </ion-col>
+            <ion-col size="12">
+              <p>Confirma contraseña*</p>
+              <ion-input
+                [(ngModel)]="confirmPassword"
+                placeholder="Confirma tu contraseña"
+                fill="outline"
+                name="passwordConfirm"
+                [type]="isPasswordVisible ? 'text' : 'password'"
+                class="customPassword"
+                required
+              >
+                <ion-button
+                  size="small"
+                  fill="clear"
+                  slot="end"
+                  aria-label="Show/hide"
+                  (click)="togglePasswordVisibility()"
+                >
+                  <ion-icon
+                    size="small"
+                    slot="icon-only"
+                    [name]="isPasswordVisible ? 'eye' : 'eye-off'"
+                    aria-hidden="true"
+                  ></ion-icon>
+                </ion-button>
+              </ion-input>
+              <label
+                *ngIf="usuario.password !== confirmPassword"
+                style="color: brown"
+                >Las contraseñas no coinciden</label
+              >
+            </ion-col>
+            <ion-col size="12">
+              <ion-button
+                [disabled]="!datoForm.form.valid || confirmPassword !== usuario.password"
+                type="submit"
+                expand="block"
+                >Guardar</ion-button
+              >
+            </ion-col>
+            <ion-col size="12">
+              <div class="label-login">
+                <a href="/login">Ya tengo una cuenta!</a>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</div>

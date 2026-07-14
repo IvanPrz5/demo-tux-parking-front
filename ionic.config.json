@@ -1,0 +1,7 @@
+{
+  "name": "estacionamiento-soft",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

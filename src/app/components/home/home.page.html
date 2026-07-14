@@ -1,0 +1,150 @@
+<div *ngIf="showLoader" class="container-loader">
+  <ion-spinner name="crescent"></ion-spinner>
+</div>
+
+<div
+  *ngIf="estaciomamientoUsoData.id && !showLoader"
+  class="container-home-timer"
+>
+  <ion-card>
+    <ion-card-header class="control-header-est-uso">
+      <div class="control-logo-app">
+        <img
+          alt="avatar"
+          src="../../../assets/logo-solo.png"
+          class="control-logo-img"
+        />
+      </div>
+      <div>
+        <ion-img
+          class="img-control-auto-soli"
+          src="../../../assets/auto-blanco.png"
+        ></ion-img>
+        <div>
+          <ion-card-subtitle style="text-align: center">HOLA</ion-card-subtitle>
+          <ion-card-title style="font-weight: bolder; text-align: center"
+            >{{ userData.nombre }}</ion-card-title
+          >
+        </div>
+        <div class="custom-progress-container">
+          <div
+            class="custom-progress-bar"
+            [style.width.%]="progreso * 100"
+          ></div>
+        </div>
+        <h1 class="tiempo-restante-control">{{ tiempoRestante }}</h1>
+        <ion-card-subtitle style="text-align: center"
+          >Tiempo Restante</ion-card-subtitle
+        >
+      </div>
+    </ion-card-header>
+  </ion-card>
+  <ion-card>
+    <ion-card-header class="control-header-no-register">
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+          text-align: center;
+        "
+        *ngIf="tiempoRestante === '00:00:00'"
+      >
+        <h2>El tiempo se agotó.</h2>
+        <label>Por favor finaliza tu sesión</label>
+      </div>
+    </ion-card-header>
+    <ion-card-content
+      style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+      "
+    >
+      <ion-img
+        class="img-not-register-control"
+        :src="{{ tiempoRestante === '00:00:00' ? '../../../assets/siren.gif' :  '../../../assets/timer.gif'}}"
+      ></ion-img>
+      Puedes terminar tu solicitud presionado el botón de finalizar.
+      <div>
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="confirmDialogFinalizar()"
+          >Finalizar</ion-button
+        >
+      </div>
+    </ion-card-content>
+  </ion-card>
+</div>
+
+<div *ngIf="!estaciomamientoUsoData.id && !showLoader" class="container-home">
+  <!-- <ion-card class="container-img-car">
+    <div>
+      <ion-img
+        src="../../../assets/logo-solo.png"
+        class="control-logo-no-soli"
+      />
+    </div>
+    <div class="container-img">
+      <ion-img
+        class="control-img-car"
+        src="../../../assets/auto-blanco.png"
+      ></ion-img>
+    </div>
+    <div class="container-info-user">
+      <div class="control-info-user">
+        <ion-img
+          style="max-width: 50px; text-align: center"
+          src="../../../assets/hi.gif"
+        ></ion-img>
+        <div>
+          <ion-card-subtitle style="text-align: center">HOLA</ion-card-subtitle>
+          <ion-card-title style="font-weight: bolder; text-align: center"
+            >{{ userData.nombre }}</ion-card-title
+          >
+        </div>
+      </div>
+    </div>
+  </ion-card> -->
+  <div class="container-info">
+    <ion-card>
+      <ion-card-header class="control-header-no-register">
+        <div>
+          <ion-card-subtitle style="text-align: center">HOLA</ion-card-subtitle>
+          <ion-card-title style="font-weight: bolder; text-align: center"
+            >{{ userData.nombre }}</ion-card-title
+          >
+        </div>
+        <ion-img
+          class="img-not-register-control"
+          src="../../../assets/car-free.gif"
+        ></ion-img>
+        <ion-card-title>Sin Registros</ion-card-title>
+        <ion-card-subtitle style="text-align: center"
+          >Presione el boton QR para generar una nueva
+          solicitud.</ion-card-subtitle
+        >
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" color="primary" (click)="openModalScan()"
+          >Comenzar
+          <ion-icon slot="end" name="qr-code-outline"></ion-icon>
+          <!-- <ion-img class="img-qr-button" src="../../assets/qr-scan.gif"></ion-img> -->
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</div>
+
+<!-- <ion-content style="height: 100vh;">
+  <ion-modal trigger="open-modal">
+    <ng-template>
+      <app-scanner-qr (cancelScanChange)="closeDialogScan()"></app-scanner-qr>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+ -->

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SEMOTUX</string>
+    <string name="title_activity_main">SEMOTUX</string>
+    <string name="package_name">com.devs.semotux</string>
+    <string name="custom_url_scheme">com.devs.semotux</string>
+</resources>
